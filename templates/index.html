@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electro Stock Manager ⚡</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% if login %}
+        <div class="login-container">
+            <h2>🔐 Electro Stock Login</h2>
+            <form method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <p class="error">{{ messages[0] }}</p>
+                {% endif %}
+            {% endwith %}
+        </div>
+    {% else %}
+        <div class="main-container">
+            <header>
+                <h1>⚙️ Electro Stock Manager</h1>
+                <div class="logout">
+                    <p>Welcome, {{ username }} | <a href="/logout">Logout</a></p>
+                </div>
+            </header>
+
+            <form method="GET" action="/" class="search-bar">
+                <input type="text" name="search" placeholder="🔍 Search items..." value="{{ request.args.get('search', '') }}">
+                <button type="submit">Search</button>
+            </form>
+
+            <form method="POST" class="add-form">
+                <input type="text" name="name" placeholder="Item Name" required>
+                <input type="number" name="quantity" placeholder="Quantity" required>
+                <button type="submit">Add Item</button>
+            </form>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Actions</th>
+                </tr>
+                {% for item in items %}
+                <tr>
+                    <form method="POST" action="/edit/{{ item.id }}">
+                        <td>{{ loop.index }}</td>
+                        <td><input type="text" name="name" value="{{ item.name }}"></td>
+                        <td><input type="number" name="quantity" value="{{ item.quantity }}"></td>
+                        <td>
+                            <button type="submit">Save</button>
+                            <a href="/delete/{{ item.id }}" class="delete-btn">Delete</a>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endif %}
+</body>
+</html>
+

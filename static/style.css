@@ -1,0 +1,66 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle, #0a0f1a, #000);
+    color: #00ffff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    color: #00e0ff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+a {
+    color: #00ffff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ff00ff;
+}
+
+input, button {
+    background: #0a192f;
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 4px;
+}
+
+button:hover {
+    background: #00ffff;
+    color: #000;
+}
+
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 0 20px #00ffff33;
+}
+
+th, td {
+    border: 1px solid #00ffff55;
+    padding: 8px;
+}
+
+.delete-btn {
+    color: red;
+}
+
+.login-container, .main-container {
+    margin-top: 10%;
+    display: inline-block;
+    background: #111;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 25px #00ffff55;
+}
+
+.error {
+    color: red;
+}
+
