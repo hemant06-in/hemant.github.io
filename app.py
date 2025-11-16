@@ -1,4 +1,9 @@
-from flask import Flask, render_template, request, redirect, session, flash, jsonify
+import shutil
+import os
+
+if not os.path.exists("/tmp/stock.db"):
+    shutil.copy("stock.db","/tmp/stock.db")
+    from flask import Flask, render_template, request, redirect, session, flash, jsonify
 import sqlite3
 
 app = Flask(__name__)
@@ -6,7 +11,7 @@ app.secret_key = 'your_secret_key'
 
 # ---------- Database ----------
 def get_db_connection():
-    conn = sqlite3.connect('stock.db')
+    conn = sqlite3.connect('/tmp/stock.db')
     conn.row_factory = sqlite3.Row
     return conn
 
